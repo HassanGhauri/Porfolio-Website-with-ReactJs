@@ -3,6 +3,7 @@ import React, { useContext, useState } from "react";
 import img1 from "../../assets/DIGISKILLS_Certificate_WordPress-1.png";
 import img2 from "../../assets/MERN CERTIFICATE-1.png";
 import img3 from "../../assets/Mobile-Development-Certificate.png";
+import img4 from "../../assets/DSTP_Certificate_ Mobile_App_Development-1.png";
 import "./About.css";
 import { PortfolioContext } from "../../Context/PortfolioContext";
 
@@ -155,19 +156,38 @@ const About = () => {
         <h2>Certifications</h2>
 
         <div className="certificate-container">
-          <div className="certificate-card" onClick={() => openModal(img2)}>
+          <div
+            className="certificate-card"
+            onClick={() => openModal(img2, "MERN Stack (University of Karachi)")}
+          >
             <img src={img2} alt="" />
             <p>MERN Stack (University of Karachi)</p>
           </div>
 
-          <div className="certificate-card" onClick={() => openModal(img3)}>
+          <div
+            className="certificate-card"
+            onClick={() => openModal(img3, "Mobile Development (Coursera)")}
+          >
             <img src={img3} alt="" />
             <p>Mobile Development (Coursera)</p>
           </div>
 
-          <div className="certificate-card" onClick={() => openModal(img1)}>
+          <div
+            className="certificate-card"
+            onClick={() => openModal(img1, "WordPress (Digiskills)")}
+          >
             <img src={img1} alt="" />
             <p>WordPress (Digiskills)</p>
+          </div>
+
+          <div
+            className="certificate-card"
+            onClick={() =>
+              openModal(img4, "Mobile Game and App Development (DigiSkills)")
+            }
+          >
+            <img src={img4} alt="" />
+            <p>Mobile Game and App Development (DigiSkills)</p>
           </div>
         </div>
       </div>

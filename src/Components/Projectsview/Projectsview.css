@@ -132,8 +132,56 @@
 }
 
 .project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: auto;
   padding-top: 22px;
+}
+
+.project-repositories {
+  position: relative;
+}
+
+.project-repositories summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.project-repositories summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-repository-menu {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  min-width: 180px;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid rgba(0, 237, 100, 0.3);
+  border-radius: 10px;
+  background: #002b39;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.project-repository-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  color: #e8f6f3;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.project-repository-menu a:hover {
+  background: rgba(0, 237, 100, 0.12);
+  color: #8af5b3;
 }
 
 .project-link {
@@ -163,7 +211,8 @@
 }
 
 .github-profile-link:focus-visible,
-.project-link:focus-visible {
+.project-link:focus-visible,
+.project-repository-menu a:focus-visible {
   outline: 3px solid #f4fbf8;
   outline-offset: 4px;
 }

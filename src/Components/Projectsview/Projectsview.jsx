@@ -2,22 +2,51 @@ import { useContext } from "react";
 import { FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
 import { PortfolioContext } from "../../Context/PortfolioContext";
 import attendanceImage from "../../assets/ATTENDENCEAPP.png";
+import quizImage from "../../assets/Crescent Quizzes_ Learn and Grow.png";
 import ecommerceImage from "../../assets/Ecommerce.png";
 import hrmsImage from "../../assets/HRMS1.png";
-import quizImage from "../../assets/QuizApp.png";
+import schoolImage from "../../assets/Modern School Management Dashboard.png";
 import weatherImage from "../../assets/WeatherApp.png";
-import userManagementImage from "../../assets/UMS.png";
 import "./Projectsview.css";
 
 const projects = [
   {
-    name: "Attendance App",
+    name: "School Management System",
     description:
-      "A web app for managing attendance records and reviewing attendance data.",
-    image: attendanceImage,
-    imageAlt: "Attendance app sign-in screen",
-    technologies: ["React", "Node.js", "MongoDB"],
-    repository: "https://github.com/HassanGhauri/Attendence-App",
+      "A school management platform with an Angular frontend and ASP.NET backend.",
+    image: schoolImage,
+    imageAlt: "School management system dashboard",
+    technologies: ["Angular", "ASP.NET", "MySQL"],
+    liveUrl: "https://school-managment-system-sms123.netlify.app/",
+    repositories: [
+      {
+        label: "Front-end code",
+        url: "https://github.com/HassanGhauri/School-Management-App-Angular",
+      },
+      {
+        label: "Back-end code",
+        url: "https://github.com/HassanGhauri/SchoolManagementSystem-Asp.Net",
+      },
+    ],
+  },
+  {
+    name: "Quiz App",
+    description:
+      "An interactive quiz app for answering questions and checking your results.",
+    image: quizImage,
+    imageAlt: "Crescent Quizzes learning app",
+    technologies: ["Vue.js", "Laravel", "MySQL"],
+    liveUrl: "https://quiz-app-v1-cqs.netlify.app/",
+    repositories: [
+      {
+        label: "Front-end code",
+        url: "https://github.com/HassanGhauri/Quiz-App-Vue",
+      },
+      {
+        label: "Back-end code",
+        url: "https://github.com/HassanGhauri/Quiz-App-Laravel",
+      },
+    ],
   },
   {
     name: "E-commerce Website",
@@ -26,7 +55,12 @@ const projects = [
     image: ecommerceImage,
     imageAlt: "E-commerce website product catalog",
     technologies: ["React", "Node.js", "MongoDB"],
-    repository: "https://github.com/HassanGhauri/Ecommerce_Website",
+    repositories: [
+      {
+        label: "View code",
+        url: "https://github.com/HassanGhauri/Ecommerce_Website",
+      },
+    ],
   },
   {
     name: "HR Management System",
@@ -35,16 +69,9 @@ const projects = [
     image: hrmsImage,
     imageAlt: "HR management system interface",
     technologies: ["React", "Node.js", "MySQL"],
-    repository: "https://github.com/HassanGhauri/HRMS",
-  },
-  {
-    name: "Quiz App",
-    description:
-      "An interactive quiz experience for answering questions and checking your results.",
-    image: quizImage,
-    imageAlt: "Quiz app question screen",
-    technologies: ["React"],
-    repository: "https://github.com/HassanGhauri/React-Quiz-App",
+    repositories: [
+      { label: "View code", url: "https://github.com/HassanGhauri/HRMS" },
+    ],
   },
   {
     name: "Weather App",
@@ -53,17 +80,26 @@ const projects = [
     image: weatherImage,
     imageAlt: "Weather app showing current conditions",
     technologies: ["React"],
-    repository: "https://github.com/HassanGhauri/React-Weather-App",
+    repositories: [
+      {
+        label: "View code",
+        url: "https://github.com/HassanGhauri/React-Weather-App",
+      },
+    ],
   },
   {
-    name: "User Management System",
+    name: "Attendance App",
     description:
-      "A user management system with an Angular frontend and Spring Boot backend.",
-    image: userManagementImage,
-    imageAlt: "User management system sign-in screen",
-    technologies: ["Angular", "Spring Boot"],
-    repository:
-      "https://github.com/HassanGhauri/UserManagementSystem-Angular-Frontend",
+      "A web app for managing attendance records and reviewing attendance data.",
+    image: attendanceImage,
+    imageAlt: "Attendance app sign-in screen",
+    technologies: ["React", "Node.js", "MongoDB"],
+    repositories: [
+      {
+        label: "View code",
+        url: "https://github.com/HassanGhauri/Attendence-App",
+      },
+    ],
   },
 ];
 
@@ -109,17 +145,54 @@ const Projectsview = () => {
                 ))}
               </ul>
               <div className="project-actions">
-                <a
-                  className="project-link"
-                  href={project.repository}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`View ${project.name} source code on GitHub`}
-                >
-                  <FaGithub aria-hidden="true" />
-                  <span>View code</span>
-                  <FaArrowUpRightFromSquare aria-hidden="true" />
-                </a>
+                {project.liveUrl && (
+                  <a
+                    className="project-link"
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View ${project.name} live website`}
+                  >
+                    <span>Live website</span>
+                    <FaArrowUpRightFromSquare aria-hidden="true" />
+                  </a>
+                )}
+                {project.repositories.length > 1 ? (
+                  <details className="project-repositories">
+                    <summary
+                      className="project-link"
+                      aria-label={`Choose a ${project.name} GitHub repository`}
+                    >
+                      <FaGithub aria-hidden="true" />
+                      <span>View code</span>
+                    </summary>
+                    <div className="project-repository-menu">
+                      {project.repositories.map((repository) => (
+                        <a
+                          key={repository.url}
+                          href={repository.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {repository.label}
+                          <FaArrowUpRightFromSquare aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
+                  </details>
+                ) : (
+                  <a
+                    className="project-link"
+                    href={project.repositories[0].url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View ${project.name} source code on GitHub`}
+                  >
+                    <FaGithub aria-hidden="true" />
+                    <span>View code</span>
+                    <FaArrowUpRightFromSquare aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </div>
           </article>
