@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import "./Hero.css";
 import image from "../../assets/My photo-edited.jpg";
-import resume from "../../assets/Hassan's Resume.pdf";
+import resume from "../../assets/Hassan_Resume.pdf";
 import { PortfolioContext } from "../../Context/PortfolioContext";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
@@ -68,9 +68,12 @@ const Hero = () => {
             <p className="hero-eyebrow">Software Engineer</p>
             <h2>I build full-stack web and mobile applications.</h2>
             <p className="hero-summary">
-              I create responsive user experiences and the backend services
-              behind them, with a focus on practical features, reliable
-              integrations, and maintainable code.
+              Full-Stack Software Engineer experienced in developing, enhancing,
+              and maintaining responsive web and mobile applications and SaaS
+              platforms. I combine frontend and backend expertise with REST API
+              integration, database management, performance optimization, and
+              AI-powered solutions with experience in LLMs, prompt engineering,
+              LangChain, and RAG.
             </p>
 
             <ul className="hero-specialties" aria-label="Areas of focus">

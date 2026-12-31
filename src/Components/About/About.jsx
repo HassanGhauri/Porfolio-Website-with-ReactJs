@@ -29,11 +29,15 @@ const About = () => {
       <div className="about-content">
         <h1>About Me</h1>
         <p className="about-intro">
-          Hi, I am <span>Muhammad Hassan Ghauri</span>, Software Engineer with
-          expertise in full-stack web and mobile development using Angular,
-          Vue.js, React, NestJS, ASP.NET, Spring Boot, Laravel, Flutter, and
-          React Native with a focus on scalable systems and clean software
-          architecture.
+          Hi, I am <span>Muhammad Hassan Ghauri</span>, a Full-Stack Software
+          Engineer experienced in developing, enhancing, and maintaining web and
+          mobile applications and SaaS platforms. I work across Angular, Vue.js,
+          React, NestJS, ASP.NET, Spring Boot, Laravel, Flutter, and React
+          Native, with a focus on REST API integration, database management,
+          application optimization, scalable systems, and clean software
+          architecture. I also bring experience with AI-powered solutions,
+          including LLM integration, prompt engineering, LangChain, and
+          RAG-based applications.
         </p>
 
         <div className="about-highlights">
@@ -72,9 +76,9 @@ const About = () => {
                 <p>Regex Global Limited</p>
                 <ul className="experience-points">
                   <li>
-                    Maintained and enhanced existing EdTech, eCommerce, and
-                    project management applications using Angular, NestJS,
-                    Yii2, Flutter, jQuery, and PHP.
+                    Maintained and enhanced SaaS and other web applications across
+                    EdTech, eCommerce, and project management using Angular,
+                    NestJS, PHP, Yii2, ASP.NET, Flutter, jQuery, and WordPress.
                   </li>
                   <li>
                     Customized WordPress themes and plugins for an eCommerce
@@ -89,7 +93,8 @@ const About = () => {
                   </li>
                   <li>
                     Worked on existing single-agent and multi-agent AI systems,
-                    refining system prompts, data flow, and AI responses.
+                    refining system prompts, data flow, and AI responses, with
+                    exposure to LLM integration, LangChain, and RAG workflows.
                   </li>
                 </ul>
               </article>
